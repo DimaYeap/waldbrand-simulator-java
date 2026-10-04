@@ -1,89 +1,83 @@
-# Waldbrand Simulator
+# Waldbrandsimulator
 
-A Java desktop application that models forest-fire propagation as a cellular automaton. Trees grow on empty cells, lightning can ignite trees, fire spreads to orthogonal neighbours, and burning cells become empty in the following generation.
+Eine Java-Desktopanwendung, die die Ausbreitung eines Waldbrandes als zellulären Automaten modelliert. Auf leeren Feldern wachsen Bäume, Blitze können Bäume entzünden, Feuer breitet sich auf orthogonal benachbarte Felder aus und brennende Felder werden in der nächsten Generation wieder leer.
 
-This repository restores and documents a 2021 Software Engineering team project. The historical implementation is preserved while the project structure, encoding, build and automated tests have been made reproducible.
+Dieses Repository bereitet ein Gruppenprojekt aus dem Modul Software Engineering von 2021 wieder auf. Die historische Implementierung bleibt erhalten; Projektstruktur, Zeichenkodierung, Build und automatisierte Tests wurden reproduzierbar gemacht.
 
-![Running forest-fire simulation](docs/simulation-running.png)
+![Laufende Waldbrandsimulation](docs/simulation-running.png)
 
-## What the project demonstrates
+## Gezeigte Fähigkeiten
 
-- discrete simulation using a two-dimensional cell grid
-- synchronous state transitions based on a copied previous generation
-- probabilistic tree growth and lightning strikes
-- neighbour-based fire propagation
-- Java Swing controls and grid rendering
-- an alternative ANSI-colour console representation
-- UML-based design and accompanying requirements documentation
-- regression testing and continuous integration with Maven and GitHub Actions
+- diskrete Simulation auf einem zweidimensionalen Zellraster
+- synchrone Zustandsübergänge anhand einer Kopie der vorherigen Generation
+- probabilistisches Baumwachstum und zufällige Blitzeinschläge
+- nachbarschaftsbasierte Ausbreitung des Feuers
+- Bedienoberfläche und Rasterdarstellung mit Java Swing
+- alternative Konsolendarstellung mit ANSI-Farben
+- UML-basierter Entwurf mit zugehöriger Anforderungsdokumentation
+- Regressionstests und Continuous Integration mit Maven und GitHub Actions
 
-## Cell states and transition rules
+## Zellzustände und Übergangsregeln
 
-| Value | State | Next-state behaviour |
+| Wert | Zustand | Verhalten im nächsten Schritt |
 |---:|---|---|
-| `0` | Empty | May grow a tree according to the configured probability |
-| `1` | Tree | Ignites after a lightning strike or contact with an orthogonally adjacent fire |
-| `2` | Fire | Becomes empty in the next generation |
+| `0` | Leer | Mit der eingestellten Wahrscheinlichkeit kann ein Baum wachsen. |
+| `1` | Baum | Entzündet sich durch einen Blitz oder durch ein orthogonal benachbartes Feuer. |
+| `2` | Feuer | Wird in der nächsten Generation zu einem leeren Feld. |
 
-Each step reads from `lastCell` and writes to `cell`. Copying the completed generation afterwards prevents changes from cascading through the grid during the same simulation step.
+Jeder Simulationsschritt liest aus `lastCell` und schreibt nach `cell`. Erst danach wird die fertige Generation kopiert. Dadurch wirken sich Zustandsänderungen nicht bereits innerhalb desselben Schritts auf weitere Zellen aus.
 
-## Run locally
+## Lokal ausführen
 
-Requirements: JDK 17 or newer and Maven 3.9 or newer.
+Voraussetzungen: JDK 17 oder neuer und Maven 3.9 oder neuer.
 
 ```bash
 mvn clean package
 java -jar target/waldbrand-simulator-1.0.0.jar
 ```
 
-The application opens a Swing window and also writes a coloured representation to terminals that support ANSI escape sequences.
+Die Anwendung öffnet ein Swing-Fenster und gibt zusätzlich eine farbige Darstellung in Terminals aus, die ANSI-Escapesequenzen unterstützen.
 
-## Test
+## Tests
 
 ```bash
 mvn test
 ```
 
-The automated regression suite exercises grid sizing, dimension validation and a deterministic ignition/extinguishing lifecycle. CI runs the same suite in headless mode.
+Die automatisierten Regressionstests prüfen die Rastergröße, die Validierung der Dimensionen sowie einen deterministischen Entzündungs- und Löschzyklus. Die CI führt dieselben Tests im Headless-Modus aus.
 
-The original 2021 test sources are retained under `archive/legacy-tests/`. They document the team's contemporary testing work, but several are manual GUI checks or depend on private implementation details and are therefore not part of the modern automated build.
+Die ursprünglichen Testquellen von 2021 liegen weiterhin unter `archive/legacy-tests/`. Sie dokumentieren die damalige Testarbeit, enthalten jedoch teilweise manuelle GUI-Prüfungen oder hängen von privaten Implementierungsdetails ab. Deshalb sind sie nicht Teil des heutigen automatisierten Builds.
 
-## Documentation
+## Dokumentation
 
-- [User manual](docs/Benutzerhandbuch.pdf)
-- [Sanitized requirements specification](docs/Pflichtenheft-sanitized.pdf)
-- [Class diagram](docs/class-diagram.png)
-- [Object diagram](docs/object-diagram.png)
-- [Sequence diagram](docs/sequence-diagram.png)
-- [Historical Eclipse JAR export](dist/JavaSoft-original.jar)
+- [Benutzerhandbuch](docs/Benutzerhandbuch.pdf)
+- [Bereinigtes Pflichtenheft](docs/Pflichtenheft-sanitized.pdf)
+- [Klassendiagramm](docs/class-diagram.png)
+- [Objektdiagramm](docs/object-diagram.png)
+- [Sequenzdiagramm](docs/sequence-diagram.png)
+- [Historischer Eclipse-JAR-Export](dist/JavaSoft-original.jar)
 
-![Simulation controls](docs/simulation-controls.png)
+![Bedienelemente der Simulation](docs/simulation-controls.png)
 
-## Restoration notes
+## Hinweise zur Aufbereitung
 
-The portfolio edition makes a deliberately small set of changes:
+Für die Portfoliofassung wurden bewusst nur wenige Änderungen vorgenommen:
 
-- converts the Java sources from Windows-1252 to UTF-8
-- adopts the standard Maven directory layout
-- adds a reproducible Java 17 build and GitHub Actions workflow
-- adds deterministic JUnit 5 regression tests
-- fixes the legacy `setdimensionY` assignment bug
-- validates that grid dimensions are positive
-- preserves the historical tests and earlier Eclipse JAR export separately
-- removes obsolete university email addresses from the published requirements PDF
+- Konvertierung der Java-Quellen von Windows-1252 nach UTF-8
+- Überführung in die übliche Maven-Verzeichnisstruktur
+- reproduzierbarer Build mit Java 17 und GitHub Actions
+- deterministische Regressionstests mit JUnit 5
+- Korrektur des historischen Zuweisungsfehlers in `setdimensionY`
+- Validierung positiver Rasterdimensionen
+- separate Aufbewahrung der historischen Tests und des früheren Eclipse-JAR-Exports
+- Entfernung veralteter Hochschul-E-Mail-Adressen aus dem veröffentlichten Pflichtenheft
 
-The simulation design and application behaviour otherwise remain representative of the original student project.
+Entwurf und Verhalten der Simulation entsprechen ansonsten weiterhin dem ursprünglichen Studienprojekt.
 
-The historical JAR is retained as an archival snapshot of an earlier prototype. It does not declare a `Main-Class`; use the Maven-built JAR described above to run the restored application.
+Das historische JAR bleibt als Archivstand eines früheren Prototyps erhalten. Es enthält keine deklarierte `Main-Class`; zum Ausführen der aufbereiteten Anwendung dient das oben beschriebene, mit Maven erzeugte JAR.
 
-## Project team
+## Projektkontext
 
-The source files identify the following contributors:
+Das Projekt entstand als Gruppenarbeit von vier Personen. Die ursprüngliche Projektdokumentation enthält weitere historische Angaben zum Projektkontext.
 
-- Paul Christian Marsch
-- Dmitrij Snizaruk
-- Navinan Sreerengan
-- Esmail Shokuhi
-- Mehran Ramezanigivi
-
-This is a team project and is presented as such. No open-source licence is asserted; the repository is intended as an archival portfolio demonstration.
+Für das Repository wird keine Open-Source-Lizenz beansprucht; es dient als archivierte Arbeitsprobe im Portfolio.
